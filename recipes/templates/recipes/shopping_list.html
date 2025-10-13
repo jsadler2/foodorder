@@ -1,0 +1,23 @@
+{% load recipe_extras %}
+<h1>Monthly Shopping List</h1>
+
+<h3>Selected Recipes</h3>
+<ul>
+  {% for recipe in recipes %}
+    <li><a href="{% url 'recipe_detail' recipe.id %}">{{ recipe.name }}</a> – {{ weekly_frequencies|get_item:recipe.id }}×/week</li>
+  {% endfor %}
+</ul>
+
+<h3>Ingredients Needed (for 4 weeks)</h3>
+<ul>
+  {% for ingredient, qty in purchase_totals.items %}
+    <li>
+      {{ qty|floatformat:2 }}
+      {{ ingredient.unit }}
+      {{ ingredient.ingredient.name }}
+    </li>
+  {% endfor %}
+</ul>
+
+<a href="{% url 'meal_plan' %}">Back to planner</a>
+

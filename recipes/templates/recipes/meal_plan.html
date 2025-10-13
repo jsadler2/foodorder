@@ -1,0 +1,22 @@
+<h1>Meal Planner</h1>
+<p>Select how many times per week you want to make each recipe:</p>
+
+<form method="post">
+  {% csrf_token %}
+  <table>
+    <tr>
+      <th>Recipe</th>
+      <th>Times per week</th>
+    </tr>
+    {% for recipe in recipes %}
+      <tr>
+        <td><a href="{% url 'recipe_detail' recipe.id %}">{{ recipe.name }}</a> </td>
+        <td>
+          <input type="number" name="freq_{{ recipe.id }}" min="0" value="0">
+        </td>
+      </tr>
+    {% endfor %}
+  </table>
+  <button type="submit">Generate Shopping List</button>
+</form>
+

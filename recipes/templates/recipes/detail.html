@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ recipe.name }}</title>
+    <style>
+        body { font-family: sans-serif; margin: 2em; }
+        h1 { margin-bottom: 0.2em; }
+        .description { font-style: italic; margin-bottom: 1em; }
+        ul { list-style-type: square; }
+        .back-link { margin-top: 1em; display: inline-block; }
+    </style>
+</head>
+<body>
+    <h1>{{ recipe.name }}</h1>
+    {% if recipe.description %}
+        <p class="description">{{ recipe.description }}</p>
+    {% endif %}
+
+    <h2>Ingredients</h2>
+    <ul>
+        {% for ri in ingredients %}
+            <li>
+                {{ ri.quantity }} {{ ri.unit }} {{ ri.ingredient.name }}
+            </li>
+        {% empty %}
+            <li>No ingredients listed.</li>
+        {% endfor %}
+    </ul>
+
+    {% if recipe.instructions %}
+        <h2>Instructions</h2>
+        <p>{{ recipe.instructions }}</p>
+    {% endif %}
+
+    <a href="{% url 'recipe_list' %}" class="back-link">&larr; Back to all recipes</a>
+</body>
+</html>
+

@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Recipe List</title>
+</head>
+<body>
+    <h1>Recipes</h1>
+    <ul>
+    {% for recipe in recipes %}
+        <li>
+            <a href="{% url 'recipe_detail' recipe.id %}">{{ recipe.name }}</a> - {{ recipe.description }}
+        </li>
+    {% endfor %}
+    </ul>
+    {% comment %}<a href="{% url 'shopping_list' %}">View Shopping List</a>{% endcomment %}
+</body>
+</html>
+
+<a href="{% url 'meal_plan' %}">Meal Planner</a>
