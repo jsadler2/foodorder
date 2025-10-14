@@ -10,11 +10,11 @@
 
 <h3>Ingredients Needed (for 4 weeks)</h3>
 <ul>
-  {% for ingredient, qty in purchase_totals.items %}
+  {% for ingredient in ingredient_list %}
     <li>
-      {{ qty|floatformat:2 }}
+      {{ ingredient.amount|floatformat:2 }}
       {{ ingredient.unit }}
-      {{ ingredient.ingredient.name }}
+      {{ ingredient.ingredient}}
     </li>
   {% endfor %}
 </ul>

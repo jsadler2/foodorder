@@ -3,6 +3,7 @@ from collections import defaultdict
 from .models import Recipe
 from .utils import aggregate_ingredients
 
+
 def recipe_list(request):
     recipes = Recipe.objects.all()
     return render(request, "recipes/list.html", {"recipes": recipes})
@@ -11,11 +12,14 @@ def recipe_list(request):
 def recipe_detail(request, recipe_id):
     recipe = get_object_or_404(Recipe, id=recipe_id)
     ingredients = recipe.ingredients.select_related("ingredient").all()
-    return render(request, "recipes/detail.html", {
-        "recipe": recipe,
-        "ingredients": ingredients,
-    })
-
+    return render(
+        request,
+        "recipes/detail.html",
+        {
+            "recipe": recipe,
+            "ingredients": ingredients,
+        },
+    )
 
 
 def meal_plan(request):
@@ -49,9 +53,18 @@ def shopping_list(request):
 
     purchase_totals = aggregate_ingredients(selected_recipes, weekly_frequencies)
 
+    ingredient_list = []
+    for (ingredient, unit), total_qty in purchase_totals.items():
+        ingredient_list.append(
+            {"ingredient": ingredient, "unit": unit, "amount": total_qty}
+        )
+
     return render(
         request,
         "recipes/shopping_list.html",
-        {"purchase_totals": purchase_totals, "weekly_frequencies": weekly_frequencies, "recipes": selected_recipes},
+        {
+            "ingredient_list": ingredient_list,
+            "weekly_frequencies": weekly_frequencies,
+            "recipes": selected_recipes,
+        },
     )
-
