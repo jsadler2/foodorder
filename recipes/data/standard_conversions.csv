@@ -1,0 +1,50 @@
+from_unit,to_unit,factor,notes
+# --- Volume (U.S. customary) ---
+teaspoon,tablespoon,0.333333,3 tsp = 1 tbsp
+tablespoon,fluid_ounce,0.5,2 tbsp = 1 fl oz
+fluid_ounce,cup,0.125,8 fl oz = 1 cup
+cup,pint,0.5,2 cups = 1 pint
+pint,quart,0.5,2 pints = 1 quart
+quart,gallon,0.25,4 quarts = 1 gallon
+
+# --- Volume (metric) ---
+milliliter,liter,0.001,1000 mL = 1 L
+
+# --- Volume (US ↔ metric approximate) ---
+teaspoon,milliliter,4.92892,1 tsp = 4.92892 mL
+tablespoon,milliliter,14.7868,1 tbsp = 14.7868 mL
+fluid_ounce,milliliter,29.5735,1 fl oz = 29.5735 mL
+cup,milliliter,236.588,1 cup = 236.588 mL
+pint,liter,0.473176,1 US pint = 0.473176 L
+quart,liter,0.946353,1 US quart = 0.946353 L
+gallon,liter,3.78541,1 US gallon = 3.78541 L
+
+# --- Mass/weight (U.S. customary) ---
+ounce,pound,0.0625,16 oz = 1 lb
+
+# --- Mass/weight (metric) ---
+gram,kilogram,0.001,1000 g = 1 kg
+
+# --- Mass (US ↔ metric approximate) ---
+ounce,gram,28.3495,1 oz = 28.3495 g
+pound,kilogram,0.453592,1 lb = 0.453592 kg
+
+# --- Metric prefixes (for reference/scaling) ---
+millimeter,centimeter,0.1,10 mm = 1 cm
+centimeter,meter,0.01,100 cm = 1 m
+meter,kilometer,0.001,1000 m = 1 km
+milligram,gram,0.001,1000 mg = 1 g
+gram,kilogram,0.001,1000 g = 1 kg
+milliliter,liter,0.001,1000 mL = 1 L
+liter,kiloliter,0.001,1000 L = 1 kL
+
+# --- Time ---
+second,minute,0.0166667,60 s = 1 min
+minute,hour,0.0166667,60 min = 1 hr
+hour,day,0.0416667,24 hr = 1 day
+day,week,0.142857,7 days = 1 week
+
+# --- Energy (optional) ---
+calorie,joule,4.184,1 cal = 4.184 J
+kilocalorie,joule,4184,1 kcal = 4184 J
+
