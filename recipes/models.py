@@ -21,6 +21,9 @@ class Ingredient(models.Model):
         Unit, on_delete=models.PROTECT, blank=True, null=True
     )
     category = models.CharField(max_length=50, blank=True, null=True)
+    density  = models.FloatField(
+        help_text="in g/mL"
+    )
 
     def __str__(self):
         return f"{self.name}"
