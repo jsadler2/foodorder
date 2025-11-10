@@ -72,12 +72,9 @@ class RecipeIngredient(models.Model):
         )
 
 
-class IngredientUnitConversion(models.Model):
-    """Defines how to convert between units for a specific ingredient."""
+class UnitConversion(models.Model):
+    """Defines how to convert between units."""
 
-    ingredient = models.ForeignKey(
-        Ingredient, on_delete=models.CASCADE, related_name="conversions"
-    )
     from_unit = models.ForeignKey(
         Unit, on_delete=models.CASCADE, related_name="conversions_from"
     )
@@ -87,9 +84,10 @@ class IngredientUnitConversion(models.Model):
     factor = models.FloatField(
         help_text="Multiply by this factor to convert FROM 'from_unit' TO 'to_unit'"
     )
+    note = models.CharField(max_length=50)
 
     class Meta:
-        unique_together = ("ingredient", "from_unit", "to_unit")
+        unique_together = ("from_unit", "to_unit")
 
     def __str__(self):
-        return f"1 {self.from_unit} {self.ingredient.name} = {self.factor:g} {self.to_unit}"
+        return f"1 {self.from_unit}  = {self.factor:g} {self.to_unit}"
