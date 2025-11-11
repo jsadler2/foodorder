@@ -1,0 +1,26 @@
+name,plural_name,abbreviation,category
+# --- Volume ---
+teaspoon,teaspoons,tsp,volume
+tablespoon,tablespoons,Tbsp,volume
+ounce_fluid,fluid ounces,fl oz,volume
+cup,cups,cup,volume
+pint,pints,pt,volume
+quart,quarts,qt,volume
+gallon,gallons,gal,volume
+milliliter,milliliters,mL,volume
+liter,liters,L,volume
+
+# --- Weight ---
+ounce,ounces,oz,weight
+pound,pounds,lb,weight
+gram,grams,g,weight
+kilogram,kilograms,kg,weight
+milligram,milligrams,mg,weight
+ton,tons,t,weight
+
+# --- Count ---
+item,items,ea,count
+package,packages,pkg,count
+can,cans,can,count
+dozen,dozens,doz,count
+

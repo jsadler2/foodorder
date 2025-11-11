@@ -1,4 +1,5 @@
 from django.db import models
+import math
 
 
 class Unit(models.Model):
@@ -15,12 +16,26 @@ class Unit(models.Model):
         return self.name
 
 
+class PackageUnit(models.Model):
+    name = models.CharField(max_length=100)  # e.g., "26 oz carton"
+    purchase_unit = models.ForeignKey(Unit, on_delete=models.CASCADE)
+    quantity = models.FloatField(help_text="Amount of purchase_unit per package")
+    description = models.TextField(blank=True, null=True)
+
+    def __str__(self):
+        return self.name
+
+
 class Ingredient(models.Model):
     name = models.CharField(max_length=100)
     purchase_unit = models.ForeignKey(
         Unit, on_delete=models.PROTECT, blank=True, null=True
     )
     category = models.CharField(max_length=50, blank=True, null=True)
+    density  = models.FloatField(
+        help_text="in g/mL"
+    )
+    package_unit = models.ForeignKey(PackageUnit, on_delete=models.SET_NULL, null=True, related_name="package_ingredients")
 
     def __str__(self):
         return f"{self.name}"
@@ -30,6 +45,7 @@ class Recipe(models.Model):
     name = models.CharField(max_length=100)
     description = models.TextField(blank=True, null=True)
     instructions = models.TextField(blank=True, null=True)
+    n_servings = models.FloatField(default=4.0)
 
     def __str__(self):
         return self.name
@@ -63,18 +79,24 @@ class RecipeIngredient(models.Model):
         # fallback if no conversion found
         return self.quantity
 
+
+    def to_package_unit(self):
+        """Convert this ingredient to its purchase unit quantity."""
+        purchase_quantity = self.to_purchase_unit()
+        package_unit = self.ingredient.package_unit
+        num_packages = math.ceil(purchase_quantity/package_unit.quantity)
+
+        return self.quantity
+
     def __str__(self):
         return (
             f"{self.quantity} {self.unit} {self.ingredient.name} for {self.recipe.name}"
         )
 
 
-class IngredientUnitConversion(models.Model):
-    """Defines how to convert between units for a specific ingredient."""
+class UnitConversion(models.Model):
+    """Defines how to convert between units."""
 
-    ingredient = models.ForeignKey(
-        Ingredient, on_delete=models.CASCADE, related_name="conversions"
-    )
     from_unit = models.ForeignKey(
         Unit, on_delete=models.CASCADE, related_name="conversions_from"
     )
@@ -84,9 +106,10 @@ class IngredientUnitConversion(models.Model):
     factor = models.FloatField(
         help_text="Multiply by this factor to convert FROM 'from_unit' TO 'to_unit'"
     )
+    note = models.CharField(max_length=50)
 
     class Meta:
-        unique_together = ("ingredient", "from_unit", "to_unit")
+        unique_together = ("from_unit", "to_unit")
 
     def __str__(self):
-        return f"1 {self.from_unit} {self.ingredient.name} = {self.factor:g} {self.to_unit}"
+        return f"1 {self.from_unit}  = {self.factor:g} {self.to_unit}"

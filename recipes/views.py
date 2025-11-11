@@ -1,7 +1,7 @@
 from django.shortcuts import render, get_object_or_404, redirect
 from collections import defaultdict
 from .models import Recipe
-from .utils import aggregate_ingredients
+from .utils.view_helpers import aggregate_ingredients
 
 
 def recipe_list(request):
@@ -46,7 +46,6 @@ def meal_plan(request):
 
 
 def shopping_list(request):
-    from .models import Recipe
 
     weekly_frequencies = request.session.get("weekly_frequencies", {})
     selected_recipes = Recipe.objects.filter(id__in=weekly_frequencies.keys())
