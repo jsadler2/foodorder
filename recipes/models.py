@@ -1,5 +1,6 @@
 from django.db import models
 import math
+from .utils.conversions import convert
 
 
 class Unit(models.Model):
@@ -68,25 +69,8 @@ class RecipeIngredient(models.Model):
     def to_purchase_unit(self):
         """Convert this ingredient to its purchase unit quantity."""
         purchase_unit = self.ingredient.purchase_unit
-        if self.unit == purchase_unit or not self.unit:
-            return self.quantity
-        # look up conversion
-        conversion = IngredientUnitConversion.objects.filter(
-            ingredient=self.ingredient, from_unit=self.unit, to_unit=purchase_unit
-        ).first()
-        if conversion:
-            return self.quantity * conversion.factor
-        # fallback if no conversion found
-        return self.quantity
+        return convert(self.quantity, self.unit, purchase_unit, self.ingredient)
 
-
-    def to_package_unit(self):
-        """Convert this ingredient to its purchase unit quantity."""
-        purchase_quantity = self.to_purchase_unit()
-        package_unit = self.ingredient.package_unit
-        num_packages = math.ceil(purchase_quantity/package_unit.quantity)
-
-        return self.quantity
 
     def __str__(self):
         return (
