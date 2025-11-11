@@ -12,9 +12,9 @@ class Command(BaseCommand):
             obj, created_flag = Unit.objects.get_or_create(
                 name=row["name"],
                 defaults={
-                    "plural_name": row.get("plural_name") or None,
-                    "abbreviation": row.get("abbreviation") or None,
-                    "category": row.get("category") or None,
+                    "plural_name": row.get("plural_name"),
+                    "abbreviation": row.get("abbreviation"),
+                    "category": row.get("category"),
                 },
             )
             if created_flag:
