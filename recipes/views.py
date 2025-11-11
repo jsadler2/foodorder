@@ -46,7 +46,6 @@ def meal_plan(request):
 
 
 def shopping_list(request):
-    from .models import Recipe
 
     weekly_frequencies = request.session.get("weekly_frequencies", {})
     selected_recipes = Recipe.objects.filter(id__in=weekly_frequencies.keys())
