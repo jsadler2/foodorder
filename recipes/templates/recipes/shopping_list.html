@@ -1,4 +1,9 @@
 {% load recipe_extras %}
+<style>
+table, th, td {
+          border: 1px solid black; /* 1px solid black border */
+              }
+</style>
 <h1>Monthly Shopping List</h1>
 
 <h3>Selected Recipes</h3>
@@ -9,15 +14,26 @@
 </ul>
 
 <h3>Ingredients Needed (for 4 weeks)</h3>
-<ul>
-  {% for ingredient in ingredient_list %}
-    <li>
-      {{ ingredient.amount|floatformat:2 }}
-      {{ ingredient.unit }}
-      {{ ingredient.ingredient}}
-    </li>
-  {% endfor %}
-</ul>
+<table>
+    <tr>
+        <td><strong>Ingredient</strong></td>
+        <td><strong>Total amount</strong></td>
+        <td><strong>Unit</strong></td>
+        <td><strong>Number of Packages</strong></td>
+        <td><strong>Package type</strong></td>
+    </tr>
+    {% for ingredient in ingredient_list %}
+        <tr>
+        
+            <td>{{ ingredient.ingredient.ingredient }}</td>
+            <td>{{ ingredient.amount|floatformat:2 }}</td>
+            <td>{{ ingredient.unit }}</td>
+            <td>{{ ingredient.num_packages }}</td>
+            <td>{{ ingredient.ingredient.ingredient.package_unit }}</td>
+        
+        </tr>
+    {% endfor %}
+</table>
 
 <a href="{% url 'meal_plan' %}">Back to planner</a>
 

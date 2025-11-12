@@ -1,7 +1,7 @@
 from django.shortcuts import render, get_object_or_404, redirect
 from collections import defaultdict
 from .models import Recipe
-from .utils.view_helpers import aggregate_ingredients
+from .utils.view_helpers import aggregate_ingredients, get_num_packages
 
 
 def recipe_list(request):
@@ -54,8 +54,13 @@ def shopping_list(request):
 
     ingredient_list = []
     for (ingredient, unit), total_qty in purchase_totals.items():
+        num_packages = get_num_packages(ingredient.ingredient, total_qty)
         ingredient_list.append(
-            {"ingredient": ingredient, "unit": unit, "amount": total_qty}
+            {"ingredient": ingredient,
+             "unit": unit,
+             "amount": total_qty,
+             "num_packages": num_packages,
+             }
         )
 
     return render(
